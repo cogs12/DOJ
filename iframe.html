@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DECK OF JUDGEMENT</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <style>
+        h1{
+            font: arial;
+        }
+        body {
+        background-image: url('assets/gameboard.png');
+        }
+
+        #playerHearts{
+            position: absolute;
+            right: 0px;
+            bottom: 0px;
+        }
+        
+        #enemyHearts{
+            position: absolute;
+            right: 0px;
+            top: 0px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="playerHearts">
+    </div>
+
+    <div id="enemyHearts">
+    </div>
+
+    <img src="assets/opponents/opponent1.png" id="opponent1" width="550" height="560" style="position: absolute; bottom: 0px; left: -500px;">
+    <img src="assets/table.png" style="position: absolute; bottom: 0px; right : 163px;">
+    <img src="assets/bluecards.png" id="" style="position: absolute; bottom: 100px; right : 375px;">
+    <img src="assets/wildcards.png" id="" style="position: absolute; bottom: 100px; left : 375px;">
+    
+    <div id="titlescreen">
+        <img src="assets/title.png" width="500" height="150" id="" style="position: absolute; top: 200px; left : 375px;">
+        
+        <button id="playbtn" style="position: absolute; bottom: 170px; left: 355px;">
+            <img src="assets/play.png" width="250" height="100">
+        </button>
+        
+        <button id="infobtn" style="position: absolute; bottom: 170px; right: 355px;">
+            <img src="assets/information.png" width="250" height="100">
+        </button>
+    </div>
+</body>
+<script>
+$(document).ready(function(){
+    $("#playbtn").click(function(){
+        $("#titlescreen").hide();
+        opponentEnter();
+        initializeLives()
+    });
+});
+
+function opponentEnter(){
+    $("#opponent1").animate({ left: "350px" }, 1000); //walkin
+    $("#opponent1").animate({ bottom: "-25px" }, 500); //sitdown
+}
+
+var playerHearts = 3;
+var enemyHearts = 3;
+
+function initializeLives(){
+    for(var i = 0; i < playerHearts; i++){
+        $('<img src="assets/heart.png">').appendTo('#playerHearts');
+    }
+    for(var i = 0; i < enemyHearts; i++){
+        $('<img src="assets/heart.png">').appendTo('#enemyHearts');
+    }
+}
+</script>
+
+</html>
